@@ -1,0 +1,16 @@
+layout {
+  cwd "/Users/federicovitale/Developer/projects/voxelite-ai/backend"
+  
+  floating_panes {
+    pane {
+      name "Process"
+      floating true
+    }
+  }
+
+  pane {
+    name "Editor"
+    focus true
+  }
+
+}
