@@ -7,24 +7,17 @@ keybinds clear-defaults=true {
         bind "Super [" { GoToPreviousTab; }
         bind "Super ]" { GoToNextTab; }
 
-        bind "Ctrl a" { SwitchToMode "tmux"; }
+        // bind "Ctrl Ctrl" { SwitchToMode "scroll"; }
         bind "Ctrl s" { SwitchToMode "session"; }
         bind "Ctrl p" { SwitchToMode "pane"; }
+        bind "Super f" { SwitchToMode "entersearch"; }
+
         bind "Ctrl h" { MoveFocus "left"; }
         bind "Ctrl j" { MoveFocus "down"; }
         bind "Ctrl k" { MoveFocus "up"; }
         bind "Ctrl l" { MoveFocus "right"; }
-        bind "Ctrl x" { CloseTab; SwitchToMode "normal"; }
 
-        bind "Alt l" {
-            Run "lazygit" {
-                name "LAZYGIT"
-                floating false
-                close_on_exit true
-                in_place true
-            }
-            SwitchToMode "locked"
-        } 
+        bind "Ctrl x" { CloseTab; SwitchToMode "normal"; }
     }
     locked {
         bind "Ctrl g" { SwitchToMode "normal"; }
@@ -270,16 +263,6 @@ keybinds clear-defaults=true {
         bind "esc" { UndoRenamePane; SwitchToMode "pane"; }
     }
     tmux {
-        bind "Ctrl a" { SwitchToMode "normal"; }
-        bind "l" {
-            Run "lazygit" {
-                floating true
-                hold_on_close false
-            }
-            SwitchToMode "normal"
-        }
-        bind "s" { SwitchToMode "session"; }
-        bind "z" { ToggleFocusFullscreen; SwitchToMode "normal"; }
     }
 }
 
@@ -324,7 +307,7 @@ load_plugins {
 // Choose the theme that is specified in the themes section.
 // Default: default
 // 
-theme "ansi"
+theme "monokai-dark"
  
 // Choose the base input mode of zellij.
 // Default: normal
