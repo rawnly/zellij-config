@@ -1,4 +1,17 @@
 keybinds clear-defaults=true {
+    shared_among "locked" "normal" {
+      bind "Alt =" { Resize "Increase"; }
+      bind "Alt +" { Resize "Increase"; }
+      bind "Alt -" { Resize "Decrease"; }
+      bind "Alt f" { ToggleFloatingPanes; }
+      bind "Alt [" { PreviousSwapLayout; }
+      bind "Alt ]" { NextSwapLayout; }
+    }
+
+    locked {
+        bind "Ctrl g" { SwitchToMode "normal"; }
+    }
+
     normal {
         bind "Super [" { GoToPreviousTab; }
         bind "Super ]" { GoToNextTab; }
@@ -58,32 +71,34 @@ keybinds clear-defaults=true {
               };
           }
     }
-    locked {
-        bind "Ctrl g" { SwitchToMode "normal"; }
-    }
     pane {
+        bind "Ctrl s" { SwitchToMode "session"; }
+        bind "Ctrl p" { SwitchToMode "normal"; }
+        bind "Ctrl r" { SwitchToMode "resize"; }
+        bind "Ctrl m" { SwitchToMode "move"; }
+        bind "Ctrl t" { SwitchToMode "tab"; }
+
         bind "left" { MoveFocus "left"; }
         bind "down" { MoveFocus "down"; }
         bind "up" { MoveFocus "up"; }
         bind "right" { MoveFocus "right"; }
         bind "," { SwitchToMode "renamepane"; PaneNameInput 0; }
         bind "d" { NewPane "down"; SwitchToMode "normal"; }
-        bind "e" { TogglePaneEmbedOrFloating; SwitchToMode "normal"; }
-        bind "f" { ToggleFocusFullscreen; SwitchToMode "normal"; }
+        bind "f" { TogglePaneEmbedOrFloating; SwitchToMode "normal"; }
+        bind "z" { ToggleFocusFullscreen; SwitchToMode "normal"; }
         bind "h" { MoveFocus "left"; }
         bind "i" { TogglePanePinned; SwitchToMode "normal"; }
-        bind "j" { MoveFocus "down"; }
-        bind "k" { MoveFocus "up"; }
-        bind "l" { MoveFocus "right"; }
-        bind "n" { NewPane; SwitchToMode "normal"; }
-        bind "p" { SwitchFocus; }
-        bind "Ctrl p" { SwitchToMode "normal"; }
         bind "r" { SwitchToMode "renamepane"; PaneNameInput 0; }
-        bind "w" { ToggleFloatingPanes; SwitchToMode "normal"; }
         bind "x" { CloseFocus; SwitchToMode "normal"; }
         bind "z" { TogglePaneFrames; SwitchToMode "normal"; }
     }
     tab {
+        bind "Ctrl s" { SwitchToMode "session"; }
+        bind "Ctrl p" { SwitchToMode "pane"; }
+        bind "Ctrl r" { SwitchToMode "resize"; }
+        bind "Ctrl t" { SwitchToMode "normal"; }
+        bind "Ctrl m" { SwitchToMode "move"; }
+
         bind "left" { GoToPreviousTab; }
         bind "down" { GoToNextTab; }
         bind "up" { GoToPreviousTab; }
@@ -114,6 +129,12 @@ keybinds clear-defaults=true {
         bind "tab" { ToggleTab; }
     }
     resize {
+        bind "Ctrl s" { SwitchToMode "session"; }
+        bind "Ctrl p" { SwitchToMode "pane"; }
+        bind "Ctrl r" { SwitchToMode "normal"; }
+        bind "Ctrl m" { SwitchToMode "move"; }
+        bind "Ctrl t" { SwitchToMode "tab"; }
+
         bind "left" { Resize "Increase left"; }
         bind "down" { Resize "Increase down"; }
         bind "up" { Resize "Increase up"; }
@@ -132,6 +153,12 @@ keybinds clear-defaults=true {
         bind "Ctrl n" { SwitchToMode "normal"; }
     }
     move {
+        bind "Ctrl s" { SwitchToMode "session"; }
+        bind "Ctrl p" { SwitchToMode "pane"; }
+        bind "Ctrl r" { SwitchToMode "resize"; }
+        bind "Ctrl m" { SwitchToMode "normal"; }
+        bind "Ctrl t" { SwitchToMode "tab"; }
+
         bind "left" { MovePane "left"; }
         bind "down" { MovePane "down"; }
         bind "up" { MovePane "up"; }
@@ -157,6 +184,12 @@ keybinds clear-defaults=true {
         bind "w" { SearchToggleOption "Wrap"; }
     }
     session {
+        bind "Ctrl s" { SwitchToMode "normal"; }
+        bind "Ctrl p" { SwitchToMode "pane"; }
+        bind "Ctrl r" { SwitchToMode "resize"; }
+        bind "Ctrl m" { SwitchToMode "move"; }
+        bind "Ctrl t" { SwitchToMode "tab"; }
+
         bind "c" {
             LaunchOrFocusPlugin "configuration" {
                 floating true
@@ -181,7 +214,8 @@ keybinds clear-defaults=true {
         }
     }
     shared_except "session" "tmux" "tab" "pane" {
-        bind "Super w" { CloseTab; }
+        // bind "Super w" { CloseTab; }
+        bind "Super w" { CloseFocus; SwitchToMode "normal"; }
         bind "Super t" { NewTab; }
         bind "Super n" { NewTab; }
         bind "Super Enter" { NewPane; }
@@ -216,13 +250,7 @@ keybinds clear-defaults=true {
         } 
     }
 
-    shared_except "tmux" {
-        bind "Alt f" { ToggleFloatingPanes; SwitchToMode "normal"; }
-    }
-
     shared_except "locked" "tmux" {
-        bind "Alt [" { PreviousSwapLayout; }
-        bind "Alt ]" { NextSwapLayout; }
         bind "Ctrl g" { SwitchToMode "locked"; }
         bind "Alt i" { MoveTab "left"; }
         bind "Alt o" { MoveTab "right"; }
