@@ -288,7 +288,7 @@ plugins {
 // eg. "https://example.com/my-plugin.wasm"
 load_plugins { }
 
-theme "teide_darker"
+theme "nyx_darker"
 default_layout "compact"
 pane_frames false
 on_force_close "quit"
