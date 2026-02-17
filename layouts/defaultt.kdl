@@ -1,0 +1,59 @@
+layout {
+    default_tab_template {
+        children
+        pane size=1 borderless=true {
+            plugin location="https://github.com/dj95/zjstatus/releases/latest/download/zjstatus.wasm" {
+                color_fg "#b0b0b0"
+                color_bg "#101010"
+                color_status_bg "#0f0f0f"
+                color_black "#101010"
+                color_red "#ff9999"
+                color_green "#86cd82"
+                color_yellow "#d9ba73"
+                color_blue "#458ee6"
+                color_magenta "#f2a4db"
+                color_cyan "#5abfb5"
+                color_white "#777777"
+                color_orange "#FF7038"
+
+                border_enabled  "true"
+                border_char     "─"
+                border_format   "#[fg=blue]{char}"
+                border_position "top"
+
+                // hide_frame_for_single_pane "true"
+
+                mode_normal        "#[bg=$blue,fg=black] {name} "
+                mode_locked        "#[bg=$magenta,fg=black] {name} "
+                mode_resize        "#[bg=$orange,fg=black] {name} "
+                mode_pane          "#[bg=$green,fg=black] {name} "
+                mode_tab           "#[bg=$green,fg=black] {name} "
+                mode_scroll        "#[bg=$orange,fg=black] {name} "
+                mode_enter_search  "#[bg=$orange,fg=black] {name} "
+                mode_search        "#[bg=$orange,fg=black] {name} "
+                mode_rename_tab    "#[bg=$red,fg=black] {name} "
+                mode_rename_pane   "#[bg=$red,fg=black] {name} "
+                mode_session       "#[bg=$green,fg=black] {name} "
+                mode_move          "#[bg=$green,fg=black] {name} "
+                mode_prompt        "#[bg=$yellow,fg=black] {name} "
+                mode_tmux          "#[bg=$blue,fg=black] {name} "
+
+                tab_normal   "#[fg=$fg] {name} "
+                tab_active   "#[bg=$orange,fg=$bg,bold] {name} "
+
+
+                datetime        "#[fg=$fg,bold] {format} "
+                datetime_format "%H:%M"
+                datetime_timezone "Europe/Berlin"
+
+                format_hide_on_overlength "false"
+                format_precedence "clr"
+
+                format_left   "{mode} #[fg=blue,bold]{session}"
+                format_center ""
+                format_right  "{tabs}"
+                format_space  "-"
+            }
+        }
+    }
+  }

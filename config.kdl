@@ -6,6 +6,7 @@ keybinds clear-defaults=true {
       bind "Alt f" { ToggleFloatingPanes; }
       bind "Alt [" { PreviousSwapLayout; }
       bind "Alt ]" { NextSwapLayout; }
+      bind "Ctrl p" { SwitchToMode "scroll"; }
     }
 
     locked {
@@ -17,7 +18,7 @@ keybinds clear-defaults=true {
         bind "Super ]" { GoToNextTab; }
 
         bind "Ctrl s" { SwitchToMode "session"; }
-        bind "Ctrl p" { SwitchToMode "pane"; }
+        bind "Alt p" { SwitchToMode "pane"; }
         bind "Ctrl r" { SwitchToMode "resize"; }
         bind "Ctrl t" { SwitchToMode "tab"; }
         bind "Ctrl m" { SwitchToMode "move"; }
@@ -175,7 +176,9 @@ keybinds clear-defaults=true {
     }
     scroll {
         bind "e" { EditScrollback; SwitchToMode "normal"; }
-        bind "s" { SwitchToMode "entersearch"; SearchInput 0; }
+        bind "/" { SwitchToMode "entersearch"; SearchInput 0; }
+        bind "Ctrl p" { ScrollUp; }
+        bind "Ctrl n" { ScrollDown; }
     }
     search {
         bind "c" { SearchToggleOption "CaseSensitivity"; }
@@ -319,9 +322,11 @@ load_plugins { }
 
 theme "nyx_darker"
 default_layout "compact"
+simplified_ui true
 pane_frames false
 on_force_close "quit"
 copy_on_select true
 attach_to_session true
 show_startup_tips false
+// default_mode "locked"
 // mouse_mode false
