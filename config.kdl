@@ -328,5 +328,5 @@ on_force_close "quit"
 copy_on_select true
 attach_to_session true
 show_startup_tips false
-// default_mode "locked"
+scroll_buffer_size 50000
 // mouse_mode false
